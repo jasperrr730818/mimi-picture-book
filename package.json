@@ -1,0 +1,16 @@
+{
+  "name": "mimi-picture-book",
+  "private": true,
+  "version": "1.0.0",
+  "description": "《小耳朵聽見風》iPad 橫式全螢幕互動繪本",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}

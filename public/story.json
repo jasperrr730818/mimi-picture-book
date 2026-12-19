@@ -1,0 +1,844 @@
+{
+  "title": "《小耳朵聽見風》",
+  "subtitle": "一本給小小大耳朵的互動繪本",
+  "targetAge": "5歲",
+  "language": "zh-TW",
+  "audience": "有選擇性緘默特質、在學校容易因為壓力或焦慮而不開口的孩子，以及陪讀的大人",
+  "format": "iPad 橫式全屏互動網頁繪本（16:9）",
+  "artStyle": "粉蠟筆與色鉛筆，溫暖奶油色棉紙質感",
+  "theme": "大耳朵是可愛的超能力；在熱鬧的地方，先聽聽自己喜歡的聲音，把注意力輕輕帶回身體的快樂。",
+  "characters": {
+    "mimi": "米米，5 歲小兔子，粉紅色毛衣與吊帶褲，兩隻超長毛茸茸的大耳朵，耳尖是粉紅色。",
+    "qiqi": "妹妹奇奇，穿芥末黃色洋裝、戴黃色蝴蝶結，崇拜姊姊的大耳朵。",
+    "dad": "兔爸爸，圓滾滾稍胖，戴圓眼鏡，穿森林綠毛線背心。",
+    "mom": "兔媽媽，奶油燕麥色，穿玫瑰橘針織外套和碎花圍裙。",
+    "ladybug": "小瓢蟲，每頁都藏著的小跟班，點一下會輕輕跳一下。"
+  },
+  "principles": [
+    "妹妹奇奇崇拜姊姊的大耳朵，是互補的好搭檔。",
+    "輕輕為身體的「卡住感」命名：「耳朵一下子好忙喔」，不帶悲傷。",
+    "用注意力轉移取代「把外面關小」：口訣為「先聽聽自己喜歡的聲音，外面的聲音自然就變遠了」。",
+    "熱鬧的場景裡仍有友善但不打擾的同學在旁邊，傳達「在人群旁邊，也可以保有自己的快樂」。",
+    "結尾不要求米米突然開口說話。"
+  ],
+  "refrain": "先聽聽自己喜歡的聲音，外面的聲音自然就變遠了。",
+  "interactionTypes": [
+    "none",
+    "drag-leaf",
+    "drag-cloud",
+    "drag-dandelion",
+    "tap-trampoline",
+    "tap-bubbles",
+    "tap-reveal"
+  ],
+  "pages": [
+    {
+      "id": "cover",
+      "pageNumber": 0,
+      "image": "illustrations/cover.png",
+      "title": "小耳朵聽見風",
+      "text": "《小耳朵聽見風》",
+      "interaction": {
+        "type": "tap-reveal",
+        "target": "封面的米米或小瓢蟲",
+        "prompt": "點點米米，一起出發吧！"
+      },
+      "animations": [
+        "ear-wiggle",
+        "dandelion-drift",
+        "cloud-drift"
+      ],
+      "sfx": "wind-breeze",
+      "ladybug": {
+        "xPercent": 93,
+        "yPercent": 88
+      }
+    },
+    {
+      "id": "spread-01",
+      "pageNumber": 1,
+      "image": "illustrations/spread-01.png",
+      "title": "大森林裡的小動物",
+      "text": "陽光暖暖的大森林裡，住著好多可愛的小動物。\n小兔子也在草地上蹦蹦跳跳！",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "bird-flutter",
+        "butterfly-flutter",
+        "sunbeam-shimmer",
+        "leaf-sway"
+      ],
+      "sfx": "forest-birds",
+      "ladybug": {
+        "xPercent": 66,
+        "yPercent": 89
+      },
+      "textLong": "在一片陽光暖暖的大森林裡，住著好多好多小動物。小兔子在草地上蹦蹦跳跳，小鹿在散步，松鼠抱著橡果，刺蝟和狐狸在花叢邊打招呼，小鳥在樹梢上飛來飛去。",
+      "textPlacement": {
+        "top": "3%",
+        "left": "4%",
+        "maxWidth": "60%",
+        "align": "left",
+        "lines": [
+          "陽光暖暖的大森林裡，住著好多可愛的小動物。",
+          "小兔子也在草地上蹦蹦跳跳！"
+        ],
+        "zone": "左上角奶油色留白"
+      }
+    },
+    {
+      "id": "spread-02",
+      "pageNumber": 2,
+      "image": "illustrations/spread-02.png",
+      "title": "森林中央的大橡樹",
+      "text": "森林的正中央，站著一棵好大好大的老橡樹。\n咦，大樹裡住著誰呢？",
+      "interaction": {
+        "type": "tap-reveal",
+        "target": "樹上的橡果燈或小圓門",
+        "prompt": "點點橡果燈，看看誰住在大樹裡！"
+      },
+      "animations": [
+        "glow-lanterns",
+        "leaf-sway",
+        "sparkle"
+      ],
+      "sfx": "forest-birds",
+      "ladybug": {
+        "xPercent": 28,
+        "yPercent": 80
+      },
+      "textLong": "森林的正中央，站著一棵好大好大的老橡樹。樹幹上有圓圓的小窗戶，還掛著一盞盞亮晶晶的橡果燈。咦，這棵大樹裡，住著誰呢？",
+      "textPlacement": {
+        "top": "4%",
+        "left": "4%",
+        "maxWidth": "60%",
+        "align": "left",
+        "lines": [
+          "森林的正中央，站著一棵好大好大的老橡樹。",
+          "咦，大樹裡住著誰呢？"
+        ],
+        "zone": "左上角天空"
+      }
+    },
+    {
+      "id": "spread-03",
+      "pageNumber": 3,
+      "image": "illustrations/spread-03.png",
+      "title": "超酷的大樹洞之家",
+      "text": "原來，大樹洞裡住著小兔子一家！\n圓滾滾的爸爸、溫柔的媽媽，還有米米和妹妹奇奇。",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "glow-lanterns",
+        "steam-rise",
+        "ear-wiggle"
+      ],
+      "sfx": "home-cozy",
+      "ladybug": {
+        "xPercent": 96,
+        "yPercent": 79
+      },
+      "textLong": "原來，大樹洞裡住著小兔子一家！圓滾滾的爸爸戴著圓眼鏡，溫柔的媽媽圍著碎花圍裙，還有米米和最愛說話的妹妹奇奇。這個家有彎彎的木頭樓梯，還有軟綿綿的抱枕，好酷喔！",
+      "textPlacement": {
+        "top": "3%",
+        "left": "4%",
+        "maxWidth": "66%",
+        "align": "left",
+        "lines": [
+          "原來，大樹洞裡住著小兔子一家！",
+          "圓滾滾的爸爸、溫柔的媽媽，還有米米和妹妹奇奇。"
+        ],
+        "zone": "左上角樹洞天花板"
+      }
+    },
+    {
+      "id": "spread-04",
+      "pageNumber": 4,
+      "image": "illustrations/spread-04.png",
+      "title": "米米的特色粉紅大耳朵",
+      "text": "米米有一對粉紅尖尖的大耳朵，能聽見好多好聽的聲音。\n奇奇最崇拜姊姊了：「姊姊的耳朵好像魔法一樣！」",
+      "interaction": {
+        "type": "none",
+        "target": "米米的大耳朵",
+        "prompt": "點點米米的耳朵，看它抖一抖！"
+      },
+      "animations": [
+        "ear-radar-turn",
+        "ear-wiggle",
+        "glow-lanterns"
+      ],
+      "sfx": "ear-boing",
+      "ladybug": {
+        "xPercent": 80,
+        "yPercent": 78
+      },
+      "textLong": "米米有一對特別長、特別毛茸茸的大耳朵，耳尖還是粉紅色的呢！這對大耳朵像小雷達一樣，能聽見好多小小的聲音。妹妹奇奇最崇拜姊姊的大耳朵了：「姊姊，妳的耳朵好像魔法一樣！」",
+      "textPlacement": {
+        "top": "3%",
+        "left": "4%",
+        "maxWidth": "46%",
+        "align": "left",
+        "lines": [
+          "米米有一對粉紅尖尖的大耳朵，",
+          "能聽見好多好聽的聲音。",
+          "奇奇最崇拜姊姊了：",
+          "「姊姊的耳朵好像魔法一樣！」"
+        ],
+        "zone": "左上角木牆"
+      }
+    },
+    {
+      "id": "spread-05",
+      "pageNumber": 5,
+      "image": "illustrations/spread-05.png",
+      "title": "公園聽見樹上細微聲響",
+      "text": "米米一隻大耳朵輕輕豎起來，望向樹梢。\n「沙沙、啾啾……」猜猜樹上是誰？",
+      "interaction": {
+        "type": "tap-reveal",
+        "target": "樹葉間飄下來的音符",
+        "prompt": "你猜是誰躲在樹梢唱歌？翻頁看看！"
+      },
+      "animations": [
+        "ear-radar-turn",
+        "floating-notes",
+        "leaf-sway"
+      ],
+      "sfx": "tiny-chirp",
+      "ladybug": {
+        "xPercent": 78,
+        "yPercent": 88
+      },
+      "textLong": "這天，米米和奇奇一起去公園散步。走著走著，米米忽然停下來，粉紅大耳朵輕輕轉向上面——樹上好像傳來一點點小小的聲音。「啾……啾……」咦？你猜是誰躲在樹梢唱歌？",
+      "textPlacement": {
+        "bottom": "4%",
+        "left": "3.5%",
+        "maxWidth": "50%",
+        "align": "left",
+        "lines": [
+          "米米一隻大耳朵輕輕豎起來，望向樹梢。",
+          "「沙沙、啾啾……」猜猜樹上是誰？"
+        ],
+        "zone": "左下角草地小徑"
+      }
+    },
+    {
+      "id": "spread-06",
+      "pageNumber": 6,
+      "image": "illustrations/spread-06.png",
+      "title": "翻頁揭曉！樹梢小鳥一家",
+      "text": "米米牽起奇奇的手，\n一起去看唱歌的小鳥！",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "floating-notes",
+        "bird-flutter",
+        "leaf-sway"
+      ],
+      "sfx": "forest-birds",
+      "ladybug": {
+        "xPercent": 82,
+        "yPercent": 85
+      },
+      "textLong": "米米牽起奇奇的手，指指上面：「你看！」原來是小鳥一家，正站在陽光下的鳥巢裡唱歌呢！奇奇拍手說：「姊姊的大耳朵好棒！」",
+      "textPlacement": {
+        "top": "8%",
+        "left": "5%",
+        "maxWidth": "40%",
+        "align": "left",
+        "lines": [
+          "米米牽起奇奇的手，",
+          "一起去看唱歌的小鳥！"
+        ],
+        "zone": "左上天空"
+      }
+    },
+    {
+      "id": "spread-07",
+      "pageNumber": 7,
+      "image": "illustrations/spread-07.png",
+      "title": "公園聽見遠方潺潺水聲",
+      "text": "米米一隻大耳朵朝前面豎起來。\n「嘩啦嘩啦……」猜猜前面有什麼？",
+      "interaction": {
+        "type": "tap-reveal",
+        "target": "草叢彎道飄來的水波紋",
+        "prompt": "你猜那是什麼聲音？翻頁看看！"
+      },
+      "animations": [
+        "ear-radar-turn",
+        "water-ripples",
+        "grass-sway"
+      ],
+      "sfx": "stream-water",
+      "ladybug": {
+        "xPercent": 87,
+        "yPercent": 47
+      },
+      "textLong": "兩姊妹繼續往前走。米米的大耳朵又轉了一下——這次，是從高高的草叢後面傳來的。「嘩啦啦……嘩啦啦……」奇奇興奮地拉著姊姊的手。咦？你猜那是什麼聲音？",
+      "textPlacement": {
+        "top": "4%",
+        "right": "4%",
+        "maxWidth": "40%",
+        "align": "left",
+        "lines": [
+          "米米一隻大耳朵",
+          "朝前面豎起來。",
+          "「嘩啦嘩啦……」",
+          "猜猜前面有什麼？"
+        ],
+        "zone": "右上天空"
+      }
+    },
+    {
+      "id": "spread-08",
+      "pageNumber": 8,
+      "image": "illustrations/spread-08.png",
+      "title": "翻頁揭曉！清澈小河看小魚",
+      "text": "米米帶著奇奇來到小河邊，\n一起看小魚在清清的水裡游來游去！",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "water-ripples",
+        "fish-swim",
+        "sparkle"
+      ],
+      "sfx": "stream-water",
+      "ladybug": {
+        "xPercent": 26,
+        "yPercent": 80
+      },
+      "textLong": "米米帶著奇奇繞過草叢，蹲在軟軟的河邊一看——哇，是一條亮晶晶的小河！小小的魚在水裡游來游去，一閃一閃的。奇奇開心地說：「跟著姊姊的大耳朵，就能發現好多秘密！」",
+      "textPlacement": {
+        "top": "3%",
+        "right": "3.5%",
+        "maxWidth": "42%",
+        "align": "left",
+        "lines": [
+          "米米帶著奇奇",
+          "來到小河邊，",
+          "一起看小魚在清清的",
+          "水裡游來游去！"
+        ],
+        "zone": "右上天空"
+      }
+    },
+    {
+      "id": "spread-09",
+      "pageNumber": 9,
+      "image": "illustrations/spread-09.png",
+      "title": "熱鬧的森林幼兒園",
+      "text": "森林幼兒園好熱鬧。\n好多聲音一起來，米米的耳朵一下子好忙喔。",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "sound-bubbles-float",
+        "ear-droop-gentle",
+        "head-tilt"
+      ],
+      "sfx": "classroom-chatter-soft",
+      "ladybug": {
+        "xPercent": 51,
+        "yPercent": 37
+      },
+      "textLong": "到了森林幼兒園，好多聲音一起從四面八方湧過來：貓頭鷹老師在說話，小熊、狐狸、松鼠、刺蝟、獾和小鹿開心地聊天大笑。米米的大耳朵一下子好忙喔！她的耳朵輕輕垂下來，歪著頭，好奇地看看大家。沒關係，米米只是先安安靜靜地停一下。",
+      "textPlacement": {
+        "top": "2%",
+        "left": "3%",
+        "maxWidth": "60%",
+        "align": "left",
+        "lines": [
+          "森林幼兒園好熱鬧。",
+          "好多聲音一起來，米米的耳朵一下子好忙喔。"
+        ],
+        "zone": "左上角奶油色留白與牆面"
+      }
+    },
+    {
+      "id": "spread-10",
+      "pageNumber": 10,
+      "image": "illustrations/spread-10.png",
+      "title": "畫畫課的空白紙",
+      "text": "大家都在說要畫什麼，\n米米不知道要從哪裡開始。",
+      "interaction": {
+        "type": "drag-leaf",
+        "target": "畫面右邊空曠處的小葉子，拖到米米或她的畫紙上",
+        "prompt": "把小葉子輕輕拉到米米的畫紙上吧！"
+      },
+      "animations": [
+        "leaf-sway",
+        "ear-droop-gentle"
+      ],
+      "sfx": "leaf-rustle",
+      "ladybug": {
+        "xPercent": 60,
+        "yPercent": 78
+      },
+      "textLong": "畫畫課開始了，同學們舉著畫紙七嘴八舌地討論著，好多聲音飄過來，米米的耳朵一下子好忙喔！她望著面前白白的紙，兩隻長長的粉紅大耳朵軟軟地垂下來，歪著頭還沒下筆。這時候，一片小葉子從窗外輕輕飄了進來……",
+      "textPlacement": {
+        "top": "6%",
+        "left": "63.5%",
+        "maxWidth": "27%",
+        "align": "left",
+        "lines": [
+          "大家都在說",
+          "要畫什麼，",
+          "米米不知道",
+          "要從哪裡開始。"
+        ],
+        "zone": "右側牆面（最右緣保留給拖曳葉子）"
+      }
+    },
+    {
+      "id": "spread-11",
+      "pageNumber": 11,
+      "image": "illustrations/spread-11.png",
+      "title": "低頭聽葉子的沙沙聲",
+      "text": "一片綠葉飄下來。\n米米低下頭，聽見葉子輕輕「沙沙」響。",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "leaf-rustle-shimmer",
+        "ear-lean-to-leaf",
+        "sparkle"
+      ],
+      "sfx": "leaf-rustle",
+      "ladybug": {
+        "xPercent": 66,
+        "yPercent": 70
+      },
+      "textLong": "小葉子輕輕落在白白的畫紙上。米米輕輕低下頭，兩隻長長的粉紅大耳朵軟軟地垂向葉子。「沙沙……沙沙……」葉子好輕好輕地說話。米米閉上眼睛，靜靜地聽，嘴角慢慢彎起來。熱鬧的聲音好像一下子變遠了。",
+      "textPlacement": {
+        "top": "2%",
+        "left": "5%",
+        "maxWidth": "48%",
+        "align": "left",
+        "lines": [
+          "一片綠葉飄下來。米米低下頭，",
+          "聽見葉子輕輕「沙沙」響。"
+        ],
+        "zone": "上方奶油色留白邊（左上）"
+      }
+    },
+    {
+      "id": "spread-12",
+      "pageNumber": 12,
+      "image": "illustrations/spread-12.png",
+      "title": "沙沙作響的顏色",
+      "text": "先聽聽自己喜歡的聲音，外面的聲音自然就變遠了！\n米米開心地畫出暖暖的大太陽。",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "sun-glow",
+        "crayon-stroke",
+        "sparkle",
+        "ear-wiggle"
+      ],
+      "sfx": "crayon-scratch",
+      "ladybug": {
+        "xPercent": 26,
+        "yPercent": 82
+      },
+      "textLong": "聽完葉子輕輕的「沙沙」聲，米米在心裡輕輕說：「先聽聽自己喜歡的聲音，外面的聲音自然就變遠了。」她坐直身子，拿起最喜歡的黃色蠟筆，沙沙沙、沙沙沙，畫出一個暖暖發光的太陽。遠處的小熊和松鼠也安靜地畫著自己的畫。不用畫得像誰，只要自己喜歡就好。",
+      "textPlacement": {
+        "top": "6%",
+        "left": "5%",
+        "maxWidth": "42%",
+        "align": "left",
+        "lines": [
+          "先聽聽自己喜歡的聲音，",
+          "外面的聲音自然就變遠了！",
+          "米米開心地畫出",
+          "暖暖的大太陽。"
+        ],
+        "zone": "左側牆面留白"
+      }
+    },
+    {
+      "id": "spread-13",
+      "pageNumber": 13,
+      "image": "illustrations/spread-13.png",
+      "title": "跳跳床邊",
+      "text": "跳跳床旁好熱鬧，\n米米的大耳朵又忙起來了。\n米米不知道該不該開始跳。",
+      "interaction": {
+        "type": "drag-cloud",
+        "target": "畫面右上方天空的白雲，拖到米米身上",
+        "prompt": "把白雲輕輕拉到米米身上吧！"
+      },
+      "animations": [
+        "cloud-drift",
+        "ear-droop-gentle",
+        "head-tilt"
+      ],
+      "sfx": "playground-soft",
+      "ladybug": {
+        "xPercent": 48,
+        "yPercent": 63
+      },
+      "textLong": "下午，大家到院子玩跳跳床。小熊、狐狸、松鼠、刺蝟和小鴨在旁邊熱情地揮手加油，好多熱鬧的聲音一起湧過來，米米的耳朵一下子好忙喔！她站在跳跳床上，兩隻長長的粉紅大耳朵軟軟地垂下來，歪著頭看看大家。這時，天空飄來一朵軟綿綿的白雲……",
+      "textPlacement": {
+        "top": "4%",
+        "right": "4%",
+        "maxWidth": "46%",
+        "align": "left",
+        "lines": [
+          "跳跳床旁好熱鬧，",
+          "米米的大耳朵又忙起來了。",
+          "米米不知道該不該開始跳。"
+        ],
+        "zone": "右上角牆面留白"
+      }
+    },
+    {
+      "id": "spread-14",
+      "pageNumber": 14,
+      "image": "illustrations/spread-14.png",
+      "title": "像雲一樣輕飄飄",
+      "scene": "米米穿著粉紅毛衣和吊帶褲，在跳跳床上開心地高高跳起，兩隻長耳朵耳尖是柔和的粉紅色，四周飄著軟綿綿的白雲。跳跳床兩旁的草地上，有友善的森林小動物同學：左邊是穿綠毛衣的小棕熊和穿黃帽T的小松鼠，右邊是穿藍綠外套的小橘狐狸和小刺蝟，牠們微笑著抬頭看米米，不擁擠。右下角草地有一隻小瓢蟲；左上角天空留白放文字。",
+      "text": "這時候，一朵軟綿綿的白雲飄過來。\n米米聽見風呼呼吹，越跳越高！",
+      "interaction": {
+        "type": "tap-trampoline",
+        "target": "米米或跳跳床",
+        "prompt": "點點米米，讓她咚！再跳高一點！"
+      },
+      "animations": [
+        "trampoline-bounce",
+        "ear-float",
+        "cloud-drift"
+      ],
+      "sfx": "trampoline-boing",
+      "ladybug": {
+        "xPercent": 76,
+        "yPercent": 80
+      },
+      "textLong": "米米抬起頭，看著白雲慢慢飄過，輕輕對自己說：「先聽聽自己喜歡的聲音，外面的聲音自然就變遠了。」周圍吵雜的聲音全都淡掉了！她輕輕一跳——咚！身體像棉花糖一樣飄進雲朵裡，肚子癢癢的，粉紅大耳朵也跟著飛起來，好輕盈、好好玩！",
+      "textPlacement": {
+        "top": "4%",
+        "left": "4%",
+        "maxWidth": "40%",
+        "align": "left",
+        "lines": [
+          "這時候，一朵軟綿綿的",
+          "白雲飄過來。",
+          "米米聽見風呼呼吹，",
+          "越跳越高！"
+        ],
+        "zone": "左上天空"
+      }
+    },
+    {
+      "id": "spread-15",
+      "pageNumber": 15,
+      "image": "illustrations/spread-15.png",
+      "title": "大家的綠色和藍色泡泡",
+      "text": "草地上，其他小動物開心地\n吹著綠色和藍色的泡泡。",
+      "textLong": "點心時間後，大家在陽光草地上吹泡泡。這一頁沒有米米，主角是其他森林小動物同學：小熊、狐狸、松鼠和刺蝟開心地吹出好多綠色和藍色的泡泡，亮晶晶地飄在天空裡。",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "bubble-float",
+        "bubble-shimmer"
+      ],
+      "sfx": "playground-gentle",
+      "ladybug": {
+        "xPercent": 61,
+        "yPercent": 86
+      },
+      "textPlacement": {
+        "top": "4%",
+        "left": "4%",
+        "maxWidth": "50%",
+        "align": "left",
+        "lines": [
+          "草地上，其他小動物開心地",
+          "吹著綠色和藍色的泡泡。"
+        ],
+        "zone": "左上角天空留白"
+      },
+      "scene": "陽光綠草地森林幼兒園院子，樹木與野花；畫面中只有小熊、狐狸、松鼠和刺蝟四隻小動物同學，開心地吹著綠色和藍色的透明泡泡；完全沒有兔子（沒有米米、沒有奇奇）；前景小花上有一隻小瓢蟲；左上角天空留白放文字。"
+    },
+    {
+      "id": "spread-16",
+      "pageNumber": 16,
+      "image": "illustrations/spread-16.png",
+      "title": "屬於自己的彩虹泡泡",
+      "text": "米米輕輕一吹，\n吹出屬於自己的彩虹顏色泡泡！",
+      "interaction": {
+        "type": "tap-bubbles",
+        "target": "任何一顆泡泡",
+        "prompt": "點點泡泡，啵！它會變成小星星！"
+      },
+      "animations": [
+        "bubble-float",
+        "bubble-shimmer",
+        "ear-wiggle"
+      ],
+      "sfx": "bubble-pop",
+      "ladybug": {
+        "xPercent": 67,
+        "yPercent": 85
+      },
+      "textLong": "點心時間後，大家在院子裡吹泡泡。米米沒有跟別人比誰吹得最大顆，她只是安安靜靜地吹出一口氣，看著泡泡在陽光裡變成一顆顆小小的彩虹，慢慢飄向遠處笑咪咪看著的小熊和松鼠。",
+      "textPlacement": {
+        "bottom": "6%",
+        "right": "5%",
+        "maxWidth": "50%",
+        "align": "left",
+        "lines": [
+          "米米輕輕一吹，",
+          "吹出屬於自己的",
+          "彩虹顏色泡泡！"
+        ],
+        "zone": "右下角草地"
+      }
+    },
+    {
+      "id": "spread-17",
+      "pageNumber": 17,
+      "image": "illustrations/spread-17.png",
+      "title": "熱鬧的跑步比賽",
+      "text": "跑步比賽開始前，加油聲好大聲，\n米米停下來想一想。",
+      "interaction": {
+        "type": "drag-dandelion",
+        "target": "畫面右邊空曠處的蒲公英，拖到米米耳邊",
+        "prompt": "把蒲公英輕輕拉到米米的耳邊吧！"
+      },
+      "animations": [
+        "background-runners",
+        "ear-droop-gentle",
+        "head-tilt",
+        "dandelion-drift"
+      ],
+      "sfx": "wind-breeze",
+      "ladybug": {
+        "xPercent": 19,
+        "yPercent": 87
+      },
+      "textLong": "放學前，操場上舉行跑步比賽，加油聲和歡呼聲此起彼落，好多聲音一起湧向草地邊。米米不太喜歡那麼多人一起跑，耳朵一下子好忙喔！她輕輕垂下耳朵，歪著頭，好奇地看著跑道。這時，一陣微風吹來，帶來一朵小小的蒲公英……",
+      "textPlacement": {
+        "top": "6%",
+        "right": "5%",
+        "maxWidth": "30%",
+        "align": "left",
+        "lines": [
+          "跑步比賽開始前，",
+          "加油聲好大聲，",
+          "米米停下來",
+          "想一想。"
+        ],
+        "zone": "右上角天空"
+      }
+    },
+    {
+      "id": "spread-18",
+      "pageNumber": 18,
+      "image": "illustrations/spread-18.png",
+      "title": "大大的蒲公英飛到米米身邊",
+      "text": "一朵大大的蒲公英，\n輕輕飛到米米身邊。\n「呼——」米米聽見了風的聲音。",
+      "textLong": "比賽的加油聲慢慢遠了。一陣輕輕的微風吹過來，帶來一朵大大的、毛茸茸的白蒲公英，輕輕飛到米米身邊。「呼——」蒲公英的小種子跟著風飄起來。米米歪著頭，耳朵軟軟地朝向微風，聽見了風的聲音，嘴角慢慢彎起來。",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "wind-lines-flow",
+        "dandelion-drift",
+        "dandelion-seeds-drift",
+        "ear-lean-to-breeze",
+        "head-tilt"
+      ],
+      "sfx": "wind-breeze",
+      "ladybug": {
+        "xPercent": 52,
+        "yPercent": 87
+      },
+      "textPlacement": {
+        "top": "8%",
+        "left": "5%",
+        "maxWidth": "40%",
+        "align": "left",
+        "lines": [
+          "一朵大大的蒲公英，",
+          "輕輕飛到米米身邊。",
+          "「呼——」米米聽見了",
+          "風的聲音。"
+        ],
+        "zone": "左上角天空留白"
+      }
+    },
+    {
+      "id": "spread-19",
+      "pageNumber": 19,
+      "image": "illustrations/spread-19.png",
+      "title": "只聽見風的跑步",
+      "text": "蒲公英飛起來了！\n米米聽見風在耳邊唱歌，\n開心地往前跑！",
+      "interaction": {
+        "type": "none"
+      },
+      "animations": [
+        "wind-lines-flow",
+        "dandelion-drift",
+        "ear-stream",
+        "run-bounce"
+      ],
+      "sfx": "wind-breeze",
+      "ladybug": {
+        "xPercent": 57,
+        "yPercent": 32
+      },
+      "textLong": "蒲公英輕輕擦過米米的耳尖。她在心裡說：「先聽聽自己喜歡的聲音，外面的聲音自然就變遠了。」熱鬧的歡呼聲全都退到遠遠的後面了！米米在寬寬的草坡上自由跑起來——呼！風滑過臉頰，草葉搔著腳踝，大耳朵在風裡快樂地飛起來。不遠處，小鹿和狐狸也開心地各自跑著。原來不用比誰快，跑步本身就這麼快樂。",
+      "textPlacement": {
+        "top": "5%",
+        "right": "4%",
+        "maxWidth": "50%",
+        "align": "left",
+        "lines": [
+          "蒲公英飛起來了！",
+          "米米聽見風在耳邊唱歌，",
+          "開心地往前跑！"
+        ],
+        "zone": "右上天空"
+      }
+    },
+    {
+      "id": "spread-20",
+      "pageNumber": 20,
+      "image": "illustrations/spread-20.png",
+      "title": "大樹洞晚安：爸爸的呼嚕聲與螢火蟲",
+      "text": "傍晚回到大樹洞，奇奇貼著姊姊的大耳朵，聽今天的秘密聲音。\n爸爸呼——嚕——睡著了，米米和奇奇笑成一團。",
+      "interaction": {
+        "type": "tap-snore",
+        "target": "睡著的兔爸爸、小桌上的葉子和蒲公英、畫面任何地方的螢火蟲，以及藏起來的小瓢蟲",
+        "prompt": "點點爸爸聽聽呼嚕聲，點點葉子和蒲公英聽聽今天的聲音，點點螢火蟲讓牠們亮起來！",
+        "ipad_touches": [
+          {
+            "target": "dad",
+            "action": "tap",
+            "effect": "播放爸爸好笑又輕柔的「呼——嚕——」打呼音效，爸爸的肚子和耳朵輕輕晃一下，上方飄出粉彩色的呼嚕漩渦",
+            "sfx": "dad-snore-gentle",
+            "animation": "dad-snore-wiggle"
+          },
+          {
+            "target": "leaf-on-table",
+            "action": "tap",
+            "effect": "重播今天的葉子沙沙聲，葉子輕輕抖動",
+            "sfx": "leaf-rustle",
+            "animation": "leaf-shiver"
+          },
+          {
+            "target": "dandelion-on-table",
+            "action": "tap",
+            "effect": "重播今天的微風呼呼聲，蒲公英絨毛輕輕飄起幾根",
+            "sfx": "wind-breeze",
+            "animation": "dandelion-puff"
+          },
+          {
+            "target": "anywhere",
+            "action": "tap",
+            "effect": "點畫面任何地方，周圍亮起更多一閃一閃的螢火蟲",
+            "sfx": "firefly-twinkle",
+            "animation": "fireflies-light-up"
+          },
+          {
+            "target": "ladybug",
+            "action": "tap",
+            "effect": "隱藏小瓢蟲輕輕跳一下",
+            "sfx": "ladybug-hop",
+            "animation": "ladybug-hop"
+          }
+        ]
+      },
+      "animations": [
+        "dad-snore-wiggle",
+        "snore-swirls-rise",
+        "sisters-giggle",
+        "fireflies-twinkle",
+        "fireflies-drift-in",
+        "glow-lanterns",
+        "ear-wiggle"
+      ],
+      "sfx": "evening-cozy-fireflies",
+      "ladybug": {
+        "xPercent": 69,
+        "yPercent": 81
+      },
+      "textLong": "傍晚，一家人回到暖暖亮亮的大樹洞。米米把今天撿到的綠葉子和白白的蒲公英輕輕放在小桌上，妹妹奇奇把小耳朵湊到姊姊的粉紅大耳朵旁邊，聽姊姊今天聽見的秘密聲音。圓滾滾的爸爸聽得好舒服，靠在椅子上睡著了——呼——嚕——呼——嚕——！米米和奇奇笑成了一團。這時候，好多亮晶晶的螢火蟲和小瓢蟲從窗外飛進來，一閃一閃，陪大家說晚安。",
+      "textPlacement": {
+        "top": "3%",
+        "left": "3.5%",
+        "maxWidth": "93%",
+        "align": "left",
+        "lines": [
+          "傍晚回到大樹洞，奇奇貼著姊姊的大耳朵，聽今天的秘密聲音。",
+          "爸爸呼——嚕——睡著了，米米和奇奇笑成一團。"
+        ],
+        "zone": "上方左起橫跨頂部的木牆與書櫃"
+      }
+    },
+    {
+      "id": "spread-21",
+      "pageNumber": 21,
+      "image": "illustrations/spread-21.png",
+      "title": "晚安，一閃一閃的螢火蟲",
+      "text": "夜深了，米米和奇奇\n蓋好暖暖的小被子。\n小夜燈亮著，螢火蟲一閃一閃，陪大家說晚安。",
+      "interaction": {
+        "type": "tap-nightlight",
+        "target": "小夜燈、畫面任何地方的螢火蟲，以及床邊睡著的小瓢蟲",
+        "prompt": "點點小夜燈讓它更暖更亮，點點畫面讓螢火蟲一閃一閃地飄，點點小瓢蟲讓牠輕輕動一下！",
+        "ipad_touches": [
+          {
+            "target": "nightlight",
+            "action": "tap",
+            "effect": "橡果小夜燈柔柔地變得更亮、更溫暖，暖光輕輕擴散",
+            "sfx": "nightlight-glow",
+            "animation": "nightlight-warm-glow"
+          },
+          {
+            "target": "anywhere",
+            "action": "tap",
+            "effect": "點畫面任何地方，更多螢火蟲一閃一閃地亮起並輕輕飄動",
+            "sfx": "firefly-twinkle",
+            "animation": "fireflies-twinkle-drift"
+          },
+          {
+            "target": "ladybug",
+            "action": "tap",
+            "effect": "睡著的小瓢蟲輕輕動一下",
+            "sfx": "ladybug-hop",
+            "animation": "ladybug-gentle-wiggle"
+          }
+        ]
+      },
+      "animations": [
+        "sisters-sleep-breathe",
+        "nightlight-soft-glow",
+        "fireflies-twinkle",
+        "fireflies-drift"
+      ],
+      "sfx": "night-lullaby-fireflies",
+      "ladybug": {
+        "xPercent": 70,
+        "yPercent": 50
+      },
+      "textPlacement": {
+        "top": "6%",
+        "left": "5%",
+        "maxWidth": "46%",
+        "align": "left",
+        "lines": [
+          "夜深了，米米和奇奇",
+          "蓋好暖暖的小被子。",
+          "小夜燈亮著，",
+          "螢火蟲一閃一閃，",
+          "陪大家說晚安。"
+        ],
+        "zone": "左上方昏暗木牆留白"
+      }
+    }
+  ]
+}
