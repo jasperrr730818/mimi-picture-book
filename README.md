@@ -26,7 +26,7 @@ npm run build
 
 ## 部署
 
-推送到 `main` 後，GitHub Actions 會建置並發佈到 GitHub Pages。請在倉庫 Settings → Pages 將來源設為 **GitHub Actions**。
+推送到 `main` 後，GitHub Actions 會建置並發佈到 GitHub Pages。工作流程會在需要時啟用 Pages，並以 GitHub Actions 作為發佈來源。
 
 ## 操作
 
