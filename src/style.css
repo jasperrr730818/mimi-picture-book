@@ -449,6 +449,8 @@ body {
   position: absolute;
   z-index: 13;
   border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
   border: 2px solid rgba(255, 255, 255, 0.7);
   background:
     radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.85), transparent 28%),

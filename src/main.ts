@@ -583,7 +583,7 @@ function setupBubbles(stage: HTMLElement): void {
     node.style.left = pct(bubble.x);
     node.style.top = pct(bubble.y);
     node.style.width = pct(bubble.s);
-    node.style.height = pct(bubble.s * 1.15);
+    node.style.aspectRatio = "1";
     node.addEventListener("pointerup", (event) => {
       event.stopPropagation();
       if (node.classList.contains("popped")) return;
