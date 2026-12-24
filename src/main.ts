@@ -117,6 +117,82 @@ function burst(stage: HTMLElement, x: number, y: number, count = 10, color?: str
   }
 }
 
+const SPARK_COLORS = [
+  "radial-gradient(circle, #fff6c2, #f0c14b 60%, transparent 70%)",
+  "radial-gradient(circle, #ffd6e6, #f48fb1 65%, transparent 72%)",
+  "radial-gradient(circle, #d9f2ff, #7cc4ee 65%, transparent 72%)",
+  "radial-gradient(circle, #e6ffd9, #9ad27a 65%, transparent 72%)",
+  "radial-gradient(circle, #efe0ff, #b794e8 65%, transparent 72%)",
+];
+
+/** Colorful sparkles plus tiny hearts bursting from (x, y). */
+function burstHearts(stage: HTMLElement, x: number, y: number): void {
+  for (let i = 0; i < 16; i += 1) {
+    const spark = el("span", "fx spark spark-color");
+    spark.style.left = pct(x);
+    spark.style.top = pct(y);
+    const angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
+    const dist = 40 + Math.random() * 50;
+    spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    spark.style.setProperty("--dy", `${Math.sin(angle) * dist - 14}px`);
+    spark.style.background = SPARK_COLORS[i % SPARK_COLORS.length]!;
+    stage.append(spark);
+    window.setTimeout(() => spark.remove(), 900);
+  }
+  for (let i = 0; i < 5; i += 1) {
+    const heart = el("span", "fx heart", i % 2 ? "💗" : "❤️");
+    heart.style.left = pct(x);
+    heart.style.top = pct(y);
+    heart.style.setProperty("--dx", `${(i - 2) * 22 + (Math.random() - 0.5) * 12}px`);
+    heart.style.setProperty("--dy", `${-46 - Math.random() * 36}px`);
+    heart.style.animationDelay = `${i * 0.05}s`;
+    stage.append(heart);
+    window.setTimeout(() => heart.remove(), 1200);
+  }
+}
+
+const LADYBUG_OVERRIDES: Record<string, { x: number; y: number }> = {
+  "spread-03": { x: 55.2, y: 89.7 },
+  "spread-11": { x: 53.5, y: 83.8 },
+  "spread-15": { x: 61.0, y: 83.3 },
+  "spread-18": { x: 50.8, y: 87.5 },
+  "spread-20": { x: 68.0, y: 85.0 },
+};
+
+function ladybugPos(page: StoryPage): { x: number; y: number } {
+  return LADYBUG_OVERRIDES[page.id] ?? { x: page.ladybug.xPercent, y: page.ladybug.yPercent };
+}
+
+/** Scene-matched sound for every page (falls back to story.json sfx). */
+const SCENE_SOUNDS: Record<string, string> = {
+  cover: "wind-breeze",
+  "spread-01": "forest",
+  "spread-02": "forest-birds",
+  "spread-03": "home-cozy",
+  "spread-04": "ear-boing",
+  "spread-05": "tiny-chirp",
+  "spread-06": "forest-birds",
+  "spread-07": "stream-water",
+  "spread-08": "stream-water",
+  "spread-09": "classroom-chatter-soft",
+  "spread-10": "leaf-rustle",
+  "spread-11": "leaf-rustle",
+  "spread-12": "crayon-scratch",
+  "spread-13": "playground-soft",
+  "spread-14": "trampoline-boing",
+  "spread-15": "bubble-pop",
+  "spread-16": "bubble-pop",
+  "spread-17": "playground-soft",
+  "spread-18": "wind-breeze",
+  "spread-19": "wind-breeze",
+  "spread-20": "dad-snore-gentle",
+  "spread-21": "lullaby",
+};
+
+function sceneSound(page: StoryPage): string {
+  return SCENE_SOUNDS[page.id] ?? page.sfx ?? "chime";
+}
+
 function rings(stage: HTMLElement, x: number, y: number): void {
   for (let i = 0; i < 3; i += 1) {
     const ring = el("span", "ring");
@@ -131,7 +207,30 @@ function rings(stage: HTMLElement, x: number, y: number): void {
 }
 
 function ladybugSvg(): string {
-  return `<svg viewBox="0 0 40 32" aria-hidden="true"><ellipse cx="20" cy="18" rx="14" ry="11" fill="#e25b4a"/><circle cx="20" cy="10" r="6" fill="#3b2a1e"/><circle cx="14" cy="16" r="2" fill="#3b2a1e"/><circle cx="24" cy="20" r="2" fill="#3b2a1e"/><circle cx="18" cy="22" r="1.6" fill="#3b2a1e"/><path d="M20 8v20" stroke="#3b2a1e" stroke-width="1.4"/></svg>`;
+  return `<svg class="lb-svg" viewBox="0 0 48 40" aria-hidden="true">
+  <g class="lb-wings">
+    <ellipse cx="24" cy="24" rx="17" ry="13" fill="#e8453c" stroke="#7a1f1a" stroke-width="1.4"/>
+    <ellipse cx="17" cy="19" rx="5" ry="3" fill="#ff8a7a" opacity="0.7" transform="rotate(-25 17 19)"/>
+    <circle cx="15" cy="24" r="2.6" fill="#2b1a14"/>
+    <circle cx="33" cy="24" r="2.6" fill="#2b1a14"/>
+    <circle cx="19" cy="31" r="2.2" fill="#2b1a14"/>
+    <circle cx="29" cy="31" r="2.2" fill="#2b1a14"/>
+    <circle cx="24" cy="17" r="2" fill="#2b1a14"/>
+    <path d="M24 12.5V37" stroke="#2b1a14" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g stroke="#2b1a14" stroke-width="1.5" stroke-linecap="round">
+    <path d="M9 20 L4 17"/><path d="M8 27 L3 28"/><path d="M11 33 L7 37"/>
+    <path d="M39 20 L44 17"/><path d="M40 27 L45 28"/><path d="M37 33 L41 37"/>
+    <path d="M20 6 L17 2"/><path d="M28 6 L31 2"/>
+  </g>
+  <circle cx="24" cy="9.5" r="6.2" fill="#2b1a14"/>
+  <circle cx="21.6" cy="8.6" r="1.7" fill="#fff"/>
+  <circle cx="26.4" cy="8.6" r="1.7" fill="#fff"/>
+  <circle cx="21.9" cy="8.9" r="0.9" fill="#2b1a14"/>
+  <circle cx="26.1" cy="8.9" r="0.9" fill="#2b1a14"/>
+  <circle cx="19.4" cy="11.4" r="1.3" fill="#ff9aa8" opacity="0.85"/>
+  <circle cx="28.6" cy="11.4" r="1.3" fill="#ff9aa8" opacity="0.85"/>
+</svg>`;
 }
 
 function dragSvg(kind: "leaf" | "cloud" | "dandelion"): string {
@@ -188,22 +287,45 @@ function prevPage(): void {
   if (state.index > 0) goTo(state.index - 1);
 }
 
-function collectLadybug(page: StoryPage, stage: HTMLElement): void {
-  const first = !state.found.has(page.id);
+function collectLadybug(page: StoryPage, stage: HTMLElement, button?: HTMLElement): void {
   state.found.add(page.id);
   persistFound();
+  const pos = ladybugPos(page);
   sounds.play("ladybug-hop");
-  burst(stage, page.ladybug.xPercent, page.ladybug.yPercent, 12);
-  const hop = el("div", "ladybug-hop");
-  hop.innerHTML = ladybugSvg();
-  hop.style.left = pct(page.ladybug.xPercent);
-  hop.style.top = pct(page.ladybug.yPercent);
-  stage.append(hop);
-  window.setTimeout(() => hop.remove(), 600);
+
+  // hop / arc jump + happy wiggle + wing-flutter glow
+  const bug = button ?? stage.querySelector<HTMLElement>(".ladybug-hit");
+  if (bug) {
+    bug.classList.remove("ladybug-hop");
+    void bug.offsetWidth;
+    bug.classList.add("ladybug-hop", "found");
+    window.setTimeout(() => bug.classList.remove("ladybug-hop"), 900);
+  }
+  const glow = el("span", "ladybug-glow");
+  glow.style.left = pct(pos.x);
+  glow.style.top = pct(pos.y);
+  stage.append(glow);
+  window.setTimeout(() => glow.remove(), 950);
+
+  burstHearts(stage, pos.x, pos.y);
+
+  stage.querySelectorAll(".ladybug-toast").forEach((n) => n.remove());
+  const toast = el("div", "ladybug-toast", `找到小瓢蟲！🐞 ${state.found.size}/22`);
+  toast.setAttribute("role", "status");
+  stage.append(toast);
+  window.setTimeout(() => toast.remove(), 1900);
+
   const counter = app.querySelector<HTMLElement>("[data-ladybug-count]");
-  if (counter) counter.textContent = `🐞 ${state.found.size}/22`;
-  if (first && state.found.size === 22 && page.id === "spread-21") {
-    showCelebration(stage);
+  if (counter) {
+    counter.textContent = `🐞 ${state.found.size}/22`;
+    counter.classList.remove("count-pulse");
+    void counter.offsetWidth;
+    counter.classList.add("count-pulse");
+  }
+  if (pages().every((entry) => state.found.has(entry.id))) {
+    window.setTimeout(() => {
+      if (stage.isConnected) showCelebration(stage);
+    }, 900);
   }
 }
 
@@ -228,35 +350,157 @@ function tapMimi(page: StoryPage, stage: HTMLElement): void {
   art?.classList.add("bounce");
 }
 
+function amb(layer: HTMLElement, cls: string, html: string, style: Record<string, string>): void {
+  const node = el("div", `amb ${cls}`);
+  node.innerHTML = html;
+  for (const [k, v] of Object.entries(style)) node.style.setProperty(k, v);
+  layer.append(node);
+}
+
+const SVG_CLOUD = `<svg viewBox="0 0 120 60"><g fill="#ffffff"><ellipse cx="38" cy="38" rx="26" ry="16"/><ellipse cx="64" cy="28" rx="28" ry="20"/><ellipse cx="90" cy="40" rx="22" ry="14"/><rect x="16" y="36" width="90" height="18" rx="9"/></g></svg>`;
+const fishSvg = (body: string, fin: string): string =>
+  `<svg viewBox="0 0 60 32"><g class="fish-tail"><path d="M14 16 L2 6 L5 16 L2 26 Z" fill="${fin}"/></g><ellipse cx="32" cy="16" rx="20" ry="10" fill="${body}"/><path d="M28 7 Q34 0 40 7 Z" fill="${fin}"/><circle cx="44" cy="13" r="2.4" fill="#3b2a1e"/><circle cx="44.8" cy="12.3" r="0.8" fill="#fff"/><path d="M42 19 Q45 21.5 48 19" stroke="#3b2a1e" stroke-width="1" fill="none" stroke-linecap="round"/></svg>`;
+const leafSvg = (fill: string): string =>
+  `<svg viewBox="0 0 40 40"><path d="M6 34 C6 14 18 4 36 4 C36 24 24 34 6 34Z" fill="${fill}"/><path d="M8 32 C16 24 24 16 34 6" stroke="rgba(80,110,50,.55)" stroke-width="1.4" fill="none"/></svg>`;
+const SVG_SEED = `<svg viewBox="0 0 30 40"><g stroke="rgba(255,255,255,.95)" stroke-width="1.1"><path d="M15 22 L15 4"/><path d="M15 22 L5 8"/><path d="M15 22 L25 8"/><path d="M15 22 L2 18"/><path d="M15 22 L28 18"/></g><g fill="#fffdf6"><circle cx="15" cy="4" r="1.6"/><circle cx="5" cy="8" r="1.6"/><circle cx="25" cy="8" r="1.6"/><circle cx="2" cy="18" r="1.6"/><circle cx="28" cy="18" r="1.6"/></g><path d="M15 22 Q16 30 14 39" stroke="#d8c9a4" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="38" rx="1.6" ry="2.4" fill="#e8d9b0"/></svg>`;
+const SVG_WIND = `<svg viewBox="0 0 160 30" preserveAspectRatio="none"><path d="M2 20 C30 4 60 26 90 14 S140 6 158 16" stroke="rgba(255,255,255,.8)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+
 function spawnAmbient(page: StoryPage, stage: HTMLElement): void {
-  const anims = new Set(page.animations);
-  if (anims.has("dandelion-drift") || anims.has("dandelion-seeds-drift") || page.id === "cover") {
+  const layer = el("div", "ambient-layer");
+  layer.setAttribute("aria-hidden", "true");
+  const id = page.id;
+  const rnd = (a: number, b: number): number => a + Math.random() * (b - a);
+
+  const clouds = ["cover", "spread-04", "spread-05", "spread-13", "spread-14", "spread-18", "spread-19"];
+  const river = ["spread-07", "spread-08"];
+  const leaves = ["spread-01", "spread-02", "spread-10", "spread-11"];
+  const bubbles = ["spread-15", "spread-16"];
+  const seeds = ["spread-17", "spread-18", "spread-19"];
+  const motes = ["spread-03", "spread-09", "spread-12"];
+
+  if (clouds.includes(id)) {
+    const n = id === "cover" || id === "spread-13" || id === "spread-18" ? 3 : 2;
+    for (let i = 0; i < n; i += 1) {
+      amb(layer, "amb-cloud", SVG_CLOUD, {
+        top: `${4 + i * 9 + rnd(0, 4)}%`,
+        width: `${12 + rnd(0, 7)}%`,
+        "--dur": `${34 + i * 9}s`,
+        "--delay": `${-rnd(0, 30)}s`,
+        opacity: `${0.55 + rnd(0, 0.25)}`,
+      });
+    }
+  }
+  if (river.includes(id)) {
+    const palette: Array<[string, string]> = [
+      ["#ffc6a8", "#f29a78"],
+      ["#bfe3f7", "#8fc4e6"],
+      ["#ffe39a", "#f2c65a"],
+      ["#f7c6de", "#e79bc0"],
+    ];
+    for (let i = 0; i < 4; i += 1) {
+      const [body, fin] = palette[i]!;
+      const ltr = i % 2 === 0;
+      amb(layer, `amb-fish ${ltr ? "ltr" : "rtl"}`, fishSvg(body, fin), {
+        top: `${58 + i * 8 + rnd(-2, 2)}%`,
+        width: `${5 + rnd(0, 2.5)}%`,
+        "--dur": `${14 + i * 3}s`,
+        "--delay": `${-rnd(0, 14)}s`,
+      });
+    }
+    for (let i = 0; i < 5; i += 1) {
+      amb(layer, "amb-ripple", "", {
+        left: `${rnd(30, 92)}%`,
+        top: `${rnd(62, 92)}%`,
+        "--delay": `${-rnd(0, 4)}s`,
+        "--dur": `${3 + rnd(0, 2)}s`,
+      });
+    }
+    for (let i = 0; i < 6; i += 1) {
+      amb(layer, "amb-glint", "", { left: `${rnd(30, 95)}%`, top: `${rnd(60, 94)}%`, "--delay": `${-rnd(0, 3)}s` });
+    }
+  }
+  if (leaves.includes(id)) {
+    const fills = ["#b7dc95", "#f3d27a", "#e9b07a", "#cfe6a8"];
+    for (let i = 0; i < 6; i += 1) {
+      amb(layer, "amb-leaf", leafSvg(fills[i % fills.length]!), {
+        left: `${rnd(-5, 95)}%`,
+        width: `${2.2 + rnd(0, 1.6)}%`,
+        "--dur": `${11 + rnd(0, 7)}s`,
+        "--delay": `${-rnd(0, 14)}s`,
+        "--sway": `${rnd(3, 7)}vw`,
+      });
+    }
+    for (let i = 0; i < 2; i += 1) {
+      amb(layer, "amb-beam", "", { left: `${12 + i * 38}%`, "--delay": `${-i * 2.5}s` });
+    }
+    for (let i = 0; i < 8; i += 1) {
+      amb(layer, "amb-mote", "", { left: `${rnd(5, 95)}%`, top: `${rnd(10, 85)}%`, "--delay": `${-rnd(0, 6)}s`, "--dur": `${5 + rnd(0, 4)}s` });
+    }
+  }
+  if (bubbles.includes(id)) {
+    const tint = id === "spread-15" ? "gb" : "rainbow";
+    for (let i = 0; i < 8; i += 1) {
+      const size = rnd(3, 7);
+      amb(layer, `amb-bubble ${tint} ${i % 2 === 0 ? "green" : "blue"}`, "", {
+        left: `${rnd(42, 94)}%`,
+        width: `${size}%`,
+        "--dur": `${7 + rnd(0, 5)}s`,
+        "--delay": `${-rnd(0, 10)}s`,
+        "--drift": `${rnd(-4, 4)}%`,
+      });
+    }
+  }
+  if (seeds.includes(id)) {
     for (let i = 0; i < 7; i += 1) {
-      const seed = el("span", "seed");
-      seed.style.left = `${10 + Math.random() * 80}%`;
-      seed.style.top = `${12 + Math.random() * 50}%`;
-      seed.style.animationDelay = `${Math.random() * 4}s`;
-      stage.append(seed);
+      amb(layer, "amb-seed", SVG_SEED, {
+        left: `${rnd(-5, 90)}%`,
+        top: `${rnd(15, 80)}%`,
+        width: `${2.2 + rnd(0, 1.4)}%`,
+        "--dur": `${10 + rnd(0, 6)}s`,
+        "--delay": `${-rnd(0, 12)}s`,
+      });
+    }
+    for (let i = 0; i < 3; i += 1) {
+      amb(layer, "amb-wind", SVG_WIND, {
+        top: `${18 + i * 22 + rnd(-4, 4)}%`,
+        width: `${18 + rnd(0, 8)}%`,
+        "--dur": `${6 + i * 1.5}s`,
+        "--delay": `${-rnd(0, 6)}s`,
+      });
     }
   }
-  if (anims.has("floating-notes") || page.sfx === "tiny-chirp") {
-    ["♪", "♫", "♩"].forEach((glyph, i) => {
-      const note = el("span", "note", glyph);
-      note.style.left = `${58 + i * 6}%`;
-      note.style.top = `${18 + i * 5}%`;
-      note.style.color = ["#e7a0b0", "#8ec5e8", "#e2c36b"][i]!;
-      stage.append(note);
-    });
+  if (motes.includes(id)) {
+    for (let i = 0; i < 14; i += 1) {
+      amb(layer, "amb-mote gold", "", {
+        left: `${rnd(3, 97)}%`,
+        top: `${rnd(8, 90)}%`,
+        "--delay": `${-rnd(0, 7)}s`,
+        "--dur": `${6 + rnd(0, 5)}s`,
+      });
+    }
   }
-  if (page.id === "spread-20" || page.id === "spread-21" || anims.has("fireflies-twinkle")) {
+  if (id === "spread-20") {
+    for (let i = 0; i < 10; i += 1) {
+      amb(layer, "amb-firefly", "", { left: `${rnd(4, 96)}%`, top: `${rnd(8, 85)}%`, "--delay": `${-rnd(0, 4)}s`, "--dur": `${6 + rnd(0, 4)}s` });
+    }
+    for (let i = 0; i < 8; i += 1) {
+      const left = i < 4 ? rnd(1, 9) : rnd(72, 93);
+      amb(layer, "amb-star", "✦", { left: `${left}%`, top: `${rnd(3, 30)}%`, "--delay": `${-rnd(0, 3)}s` });
+    }
+    for (let i = 0; i < 3; i += 1) {
+      amb(layer, "amb-snore", "～", { left: `${20 + i * 3}%`, top: `${16 - i * 2}%`, "--delay": `${i * 1.1}s` });
+    }
+  }
+  if (id === "spread-21") {
     for (let i = 0; i < 12; i += 1) {
-      const fly = el("span", "firefly");
-      fly.style.left = `${8 + Math.random() * 84}%`;
-      fly.style.top = `${10 + Math.random() * 70}%`;
-      fly.style.animationDelay = `${Math.random() * 2}s`;
-      stage.append(fly);
+      amb(layer, "amb-star", i % 3 ? "✦" : "✧", { left: `${rnd(2, 98)}%`, top: `${rnd(2, 45)}%`, "--delay": `${-rnd(0, 3)}s` });
     }
+    for (let i = 0; i < 6; i += 1) {
+      amb(layer, "amb-firefly", "", { left: `${rnd(10, 95)}%`, top: `${rnd(20, 85)}%`, "--delay": `${-rnd(0, 4)}s`, "--dur": `${6 + rnd(0, 4)}s` });
+    }
+    amb(layer, "amb-halo", "", { left: "49%", top: "52%" });
   }
+  stage.append(layer);
 }
 
 function renderStoryText(page: StoryPage, stage: HTMLElement): void {
@@ -332,7 +576,7 @@ function setupDrag(page: StoryPage, stage: HTMLElement): void {
       item.style.left = pct(spec.drop.x + spec.drop.w / 2);
       item.style.top = pct(spec.drop.y + spec.drop.h / 2);
       if (spec.kind === "leaf") sounds.play("leaf-rustle");
-      if (spec.kind === "cloud") sounds.play("whoosh");
+      if (spec.kind === "cloud") sounds.play("cloud");
       if (spec.kind === "dandelion") {
         sounds.play("wind-breeze");
         sounds.play("chime");
@@ -438,8 +682,8 @@ function render(): void {
   art.draggable = false;
   stage.append(art);
 
-  renderStoryText(page, stage);
   spawnAmbient(page, stage);
+  renderStoryText(page, stage);
 
   const layout = LAYOUTS[page.id];
   if (layout?.mimi) {
@@ -526,17 +770,35 @@ function render(): void {
     if (state.found.size === 22) showCelebration(stage);
   }
 
-  const ladybug = el("button", "hotspot ladybug-hit");
+  const lbPos = ladybugPos(page);
+  const ladybug = el("button", `hotspot ladybug-hit${state.found.has(page.id) ? " found" : ""}`);
   ladybug.type = "button";
   ladybug.dataset.ladybug = page.id;
   ladybug.setAttribute("aria-label", "小瓢蟲");
-  ladybug.style.left = pct(page.ladybug.xPercent);
-  ladybug.style.top = pct(page.ladybug.yPercent);
+  ladybug.style.left = pct(lbPos.x);
+  ladybug.style.top = pct(lbPos.y);
+  const lbInner = el("span", "ladybug-body");
+  lbInner.innerHTML = ladybugSvg();
+  ladybug.append(lbInner);
   ladybug.addEventListener("pointerup", (event) => {
     event.stopPropagation();
-    collectLadybug(page, stage);
+    collectLadybug(page, stage, ladybug);
   });
   stage.append(ladybug);
+
+  // Scene-sound button: plays this page's story-matched sound.
+  const scene = el("button", "hud-btn scene-btn", "🎵");
+  scene.type = "button";
+  scene.dataset.sceneSound = page.id;
+  scene.setAttribute("aria-label", "聽這一頁的聲音");
+  scene.addEventListener("pointerup", (event) => {
+    event.stopPropagation();
+    sounds.play(sceneSound(page));
+    scene.classList.remove("scene-playing");
+    void scene.offsetWidth;
+    scene.classList.add("scene-playing");
+  });
+  stage.append(scene);
 
   setupGuess(page, stage);
   setupDrag(page, stage);
@@ -547,6 +809,7 @@ function render(): void {
     cta.dataset.start = "true";
     cta.addEventListener("pointerup", (event) => {
       event.stopPropagation();
+      sounds.unlockSync();
       sounds.play("wind-breeze");
       nextPage();
     });
@@ -633,7 +896,7 @@ function render(): void {
   let swipeY = 0;
   let swiping = false;
   stage.addEventListener("pointerdown", (event) => {
-    void sounds.unlock();
+    sounds.unlockSync();
     swipeX = event.clientX;
     swipeY = event.clientY;
     swiping = true;
@@ -664,7 +927,7 @@ function render(): void {
   shell.append(stage, prev, next, topLeft, topRight, bottom, drawer, hint);
   app.append(shell);
   updateHud(shell);
-  if (sounds.unlocked && page.sfx) sounds.play(page.sfx);
+  if (sounds.unlocked && !state.muted) sounds.play(sceneSound(page));
 
   const nextImg = pages()[state.index + 1];
   if (nextImg) {
@@ -674,6 +937,10 @@ function render(): void {
 }
 
 function bindGlobal(): void {
+  const unlockAudio = (): void => sounds.unlockSync();
+  window.addEventListener("pointerdown", unlockAudio, { capture: true, passive: true });
+  window.addEventListener("touchstart", unlockAudio, { capture: true, passive: true });
+  window.addEventListener("touchend", unlockAudio, { capture: true, passive: true });
   window.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight" || event.key === " ") nextPage();
     if (event.key === "ArrowLeft") prevPage();
