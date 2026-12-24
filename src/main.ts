@@ -1,5 +1,5 @@
 import "./style.css";
-import { illustrationUrl, storyUrl } from "./assets";
+import { assetUrl, illustrationUrl, storyUrl } from "./assets";
 import { SoundEngine } from "./audio";
 import { BUBBLES_16, DRAGS, LAYOUTS, hit } from "./layout";
 import type { RectPct, StoryBook, StoryPage } from "./types";
@@ -152,11 +152,30 @@ function burstHearts(stage: HTMLElement, x: number, y: number): void {
 }
 
 const LADYBUG_OVERRIDES: Record<string, { x: number; y: number }> = {
+  // Painted ladybugs already in the artwork
   "spread-03": { x: 55.2, y: 89.7 },
-  "spread-11": { x: 53.5, y: 83.8 },
+  "spread-04": { x: 32.4, y: 82.2 },
+  "spread-10": { x: 58.6, y: 89.8 },
+  "spread-11": { x: 56.3, y: 83.9 },
+  "spread-14": { x: 78.4, y: 93.0 },
   "spread-15": { x: 61.0, y: 83.3 },
   "spread-18": { x: 50.8, y: 87.5 },
   "spread-20": { x: 68.0, y: 85.0 },
+  // Pages where a small storybook-style ladybug was painted into the illustration
+  "cover": { x: 90, y: 88 },
+  "spread-01": { x: 80, y: 85 },
+  "spread-02": { x: 8, y: 90 },
+  "spread-05": { x: 90, y: 91 },
+  "spread-06": { x: 7, y: 91 },
+  "spread-07": { x: 92, y: 86 },
+  "spread-08": { x: 7, y: 90 },
+  "spread-09": { x: 50, y: 94 },
+  "spread-12": { x: 8, y: 90 },
+  "spread-13": { x: 90, y: 88 },
+  "spread-16": { x: 92, y: 90 },
+  "spread-17": { x: 88, y: 90 },
+  "spread-19": { x: 9, y: 91 },
+  "spread-21": { x: 90, y: 86 },
 };
 
 function ladybugPos(page: StoryPage): { x: number; y: number } {
@@ -206,41 +225,8 @@ function rings(stage: HTMLElement, x: number, y: number): void {
   }
 }
 
-function ladybugSvg(): string {
-  return `<svg class="lb-svg" viewBox="0 0 48 40" aria-hidden="true">
-  <g class="lb-wings">
-    <ellipse cx="24" cy="24" rx="17" ry="13" fill="#e8453c" stroke="#7a1f1a" stroke-width="1.4"/>
-    <ellipse cx="17" cy="19" rx="5" ry="3" fill="#ff8a7a" opacity="0.7" transform="rotate(-25 17 19)"/>
-    <circle cx="15" cy="24" r="2.6" fill="#2b1a14"/>
-    <circle cx="33" cy="24" r="2.6" fill="#2b1a14"/>
-    <circle cx="19" cy="31" r="2.2" fill="#2b1a14"/>
-    <circle cx="29" cy="31" r="2.2" fill="#2b1a14"/>
-    <circle cx="24" cy="17" r="2" fill="#2b1a14"/>
-    <path d="M24 12.5V37" stroke="#2b1a14" stroke-width="1.6" stroke-linecap="round"/>
-  </g>
-  <g stroke="#2b1a14" stroke-width="1.5" stroke-linecap="round">
-    <path d="M9 20 L4 17"/><path d="M8 27 L3 28"/><path d="M11 33 L7 37"/>
-    <path d="M39 20 L44 17"/><path d="M40 27 L45 28"/><path d="M37 33 L41 37"/>
-    <path d="M20 6 L17 2"/><path d="M28 6 L31 2"/>
-  </g>
-  <circle cx="24" cy="9.5" r="6.2" fill="#2b1a14"/>
-  <circle cx="21.6" cy="8.6" r="1.7" fill="#fff"/>
-  <circle cx="26.4" cy="8.6" r="1.7" fill="#fff"/>
-  <circle cx="21.9" cy="8.9" r="0.9" fill="#2b1a14"/>
-  <circle cx="26.1" cy="8.9" r="0.9" fill="#2b1a14"/>
-  <circle cx="19.4" cy="11.4" r="1.3" fill="#ff9aa8" opacity="0.85"/>
-  <circle cx="28.6" cy="11.4" r="1.3" fill="#ff9aa8" opacity="0.85"/>
-</svg>`;
-}
-
-function dragSvg(kind: "leaf" | "cloud" | "dandelion"): string {
-  if (kind === "leaf") {
-    return `<svg class="sway" viewBox="0 0 80 80"><path d="M40 72 C18 58 12 30 40 10 C68 30 62 58 40 72Z" fill="#9dcf86"/><path d="M40 16 C40 40 40 58 40 70" stroke="#6aa85c" stroke-width="3" fill="none"/><path d="M40 34 C30 32 24 28 22 24" stroke="#6aa85c" stroke-width="2" fill="none"/><path d="M40 46 C50 44 58 40 60 34" stroke="#6aa85c" stroke-width="2" fill="none"/></svg>`;
-  }
-  if (kind === "cloud") {
-    return `<svg class="sway" viewBox="0 0 90 60"><ellipse cx="30" cy="36" rx="20" ry="14" fill="#fffaf4"/><ellipse cx="50" cy="28" rx="22" ry="16" fill="#ffffff"/><ellipse cx="66" cy="38" rx="16" ry="12" fill="#f7f1ea"/></svg>`;
-  }
-  return `<svg class="sway" viewBox="0 0 80 80"><circle cx="40" cy="34" r="18" fill="#fffdf8"/><circle cx="40" cy="34" r="8" fill="#f3e2b8"/><path d="M40 42 V74" stroke="#c9b48a" stroke-width="3"/><g stroke="#efe6d2" stroke-width="1.4"><path d="M40 34 L22 18"/><path d="M40 34 L58 18"/><path d="M40 34 L18 34"/><path d="M40 34 L62 34"/><path d="M40 34 L26 50"/><path d="M40 34 L54 50"/></g></svg>`;
+function dragPropHtml(kind: "leaf" | "cloud" | "dandelion"): string {
+  return `<img class="drag-prop-img sway" src="${assetUrl(`props/${kind}.webp`)}" alt="" draggable="false" />`;
 }
 
 function renderLoading(message: string): void {
@@ -293,14 +279,20 @@ function collectLadybug(page: StoryPage, stage: HTMLElement, button?: HTMLElemen
   const pos = ladybugPos(page);
   sounds.play("ladybug-hop");
 
-  // hop / arc jump + happy wiggle + wing-flutter glow
-  const bug = button ?? stage.querySelector<HTMLElement>(".ladybug-hit");
-  if (bug) {
-    bug.classList.remove("ladybug-hop");
-    void bug.offsetWidth;
-    bug.classList.add("ladybug-hop", "found");
-    window.setTimeout(() => bug.classList.remove("ladybug-hop"), 900);
-  }
+  // Temporary celebratory ladybug: hops, wiggles and glows, then fades away
+  // so the painted artwork stays natural.
+  void button;
+  stage.querySelectorAll(".ladybug-pop").forEach((n) => n.remove());
+  const pop = el("span", "ladybug-pop");
+  pop.style.left = pct(pos.x);
+  pop.style.top = pct(pos.y);
+  const popImg = el("img", "ladybug-pop-img");
+  popImg.src = assetUrl("props/ladybug.webp");
+  popImg.alt = "";
+  popImg.draggable = false;
+  pop.append(popImg);
+  stage.append(pop);
+  window.setTimeout(() => pop.remove(), 1500);
   const glow = el("span", "ladybug-glow");
   glow.style.left = pct(pos.x);
   glow.style.top = pct(pos.y);
@@ -357,75 +349,31 @@ function amb(layer: HTMLElement, cls: string, html: string, style: Record<string
   layer.append(node);
 }
 
-const SVG_CLOUD = `<svg viewBox="0 0 120 60"><g fill="#ffffff"><ellipse cx="38" cy="38" rx="26" ry="16"/><ellipse cx="64" cy="28" rx="28" ry="20"/><ellipse cx="90" cy="40" rx="22" ry="14"/><rect x="16" y="36" width="90" height="18" rx="9"/></g></svg>`;
-const fishSvg = (body: string, fin: string): string =>
-  `<svg viewBox="0 0 60 32"><g class="fish-tail"><path d="M14 16 L2 6 L5 16 L2 26 Z" fill="${fin}"/></g><ellipse cx="32" cy="16" rx="20" ry="10" fill="${body}"/><path d="M28 7 Q34 0 40 7 Z" fill="${fin}"/><circle cx="44" cy="13" r="2.4" fill="#3b2a1e"/><circle cx="44.8" cy="12.3" r="0.8" fill="#fff"/><path d="M42 19 Q45 21.5 48 19" stroke="#3b2a1e" stroke-width="1" fill="none" stroke-linecap="round"/></svg>`;
 const leafSvg = (fill: string): string =>
   `<svg viewBox="0 0 40 40"><path d="M6 34 C6 14 18 4 36 4 C36 24 24 34 6 34Z" fill="${fill}"/><path d="M8 32 C16 24 24 16 34 6" stroke="rgba(80,110,50,.55)" stroke-width="1.4" fill="none"/></svg>`;
 const SVG_SEED = `<svg viewBox="0 0 30 40"><g stroke="rgba(255,255,255,.95)" stroke-width="1.1"><path d="M15 22 L15 4"/><path d="M15 22 L5 8"/><path d="M15 22 L25 8"/><path d="M15 22 L2 18"/><path d="M15 22 L28 18"/></g><g fill="#fffdf6"><circle cx="15" cy="4" r="1.6"/><circle cx="5" cy="8" r="1.6"/><circle cx="25" cy="8" r="1.6"/><circle cx="2" cy="18" r="1.6"/><circle cx="28" cy="18" r="1.6"/></g><path d="M15 22 Q16 30 14 39" stroke="#d8c9a4" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="38" rx="1.6" ry="2.4" fill="#e8d9b0"/></svg>`;
-const SVG_WIND = `<svg viewBox="0 0 160 30" preserveAspectRatio="none"><path d="M2 20 C30 4 60 26 90 14 S140 6 158 16" stroke="rgba(255,255,255,.8)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const SVG_WIND = `<svg viewBox="0 0 200 30" preserveAspectRatio="none"><path d="M2 18 C34 4 64 28 98 15 S160 4 198 14" stroke="rgba(255,255,255,.85)" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M30 25 C60 16 90 30 124 22" stroke="rgba(255,236,200,.7)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
 
+/** Story-matched micro-animations only (no drifting clouds or swimming fish). */
 function spawnAmbient(page: StoryPage, stage: HTMLElement): void {
   const layer = el("div", "ambient-layer");
   layer.setAttribute("aria-hidden", "true");
   const id = page.id;
   const rnd = (a: number, b: number): number => a + Math.random() * (b - a);
 
-  const clouds = ["cover", "spread-04", "spread-05", "spread-13", "spread-14", "spread-18", "spread-19"];
-  const river = ["spread-07", "spread-08"];
   const leaves = ["spread-01", "spread-02", "spread-10", "spread-11"];
   const bubbles = ["spread-15", "spread-16"];
+  const wind = ["cover", "spread-17", "spread-18", "spread-19"];
   const seeds = ["spread-17", "spread-18", "spread-19"];
   const motes = ["spread-03", "spread-09", "spread-12"];
 
-  if (clouds.includes(id)) {
-    const n = id === "cover" || id === "spread-13" || id === "spread-18" ? 3 : 2;
-    for (let i = 0; i < n; i += 1) {
-      amb(layer, "amb-cloud", SVG_CLOUD, {
-        top: `${4 + i * 9 + rnd(0, 4)}%`,
-        width: `${12 + rnd(0, 7)}%`,
-        "--dur": `${34 + i * 9}s`,
-        "--delay": `${-rnd(0, 30)}s`,
-        opacity: `${0.55 + rnd(0, 0.25)}`,
-      });
-    }
-  }
-  if (river.includes(id)) {
-    const palette: Array<[string, string]> = [
-      ["#ffc6a8", "#f29a78"],
-      ["#bfe3f7", "#8fc4e6"],
-      ["#ffe39a", "#f2c65a"],
-      ["#f7c6de", "#e79bc0"],
-    ];
-    for (let i = 0; i < 4; i += 1) {
-      const [body, fin] = palette[i]!;
-      const ltr = i % 2 === 0;
-      amb(layer, `amb-fish ${ltr ? "ltr" : "rtl"}`, fishSvg(body, fin), {
-        top: `${58 + i * 8 + rnd(-2, 2)}%`,
-        width: `${5 + rnd(0, 2.5)}%`,
-        "--dur": `${14 + i * 3}s`,
-        "--delay": `${-rnd(0, 14)}s`,
-      });
-    }
-    for (let i = 0; i < 5; i += 1) {
-      amb(layer, "amb-ripple", "", {
-        left: `${rnd(30, 92)}%`,
-        top: `${rnd(62, 92)}%`,
-        "--delay": `${-rnd(0, 4)}s`,
-        "--dur": `${3 + rnd(0, 2)}s`,
-      });
-    }
-    for (let i = 0; i < 6; i += 1) {
-      amb(layer, "amb-glint", "", { left: `${rnd(30, 95)}%`, top: `${rnd(60, 94)}%`, "--delay": `${-rnd(0, 3)}s` });
-    }
-  }
   if (leaves.includes(id)) {
     const fills = ["#b7dc95", "#f3d27a", "#e9b07a", "#cfe6a8"];
-    for (let i = 0; i < 6; i += 1) {
+    for (let i = 0; i < 5; i += 1) {
       amb(layer, "amb-leaf", leafSvg(fills[i % fills.length]!), {
         left: `${rnd(-5, 95)}%`,
-        width: `${2.2 + rnd(0, 1.6)}%`,
-        "--dur": `${11 + rnd(0, 7)}s`,
+        width: `${2.2 + rnd(0, 1.4)}%`,
+        "--dur": `${12 + rnd(0, 7)}s`,
         "--delay": `${-rnd(0, 14)}s`,
         "--sway": `${rnd(3, 7)}vw`,
       });
@@ -433,20 +381,31 @@ function spawnAmbient(page: StoryPage, stage: HTMLElement): void {
     for (let i = 0; i < 2; i += 1) {
       amb(layer, "amb-beam", "", { left: `${12 + i * 38}%`, "--delay": `${-i * 2.5}s` });
     }
-    for (let i = 0; i < 8; i += 1) {
+    for (let i = 0; i < 7; i += 1) {
       amb(layer, "amb-mote", "", { left: `${rnd(5, 95)}%`, top: `${rnd(10, 85)}%`, "--delay": `${-rnd(0, 6)}s`, "--dur": `${5 + rnd(0, 4)}s` });
     }
   }
   if (bubbles.includes(id)) {
     const tint = id === "spread-15" ? "gb" : "rainbow";
-    for (let i = 0; i < 8; i += 1) {
-      const size = rnd(3, 7);
+    for (let i = 0; i < 7; i += 1) {
+      const size = rnd(2.6, 5.6);
       amb(layer, `amb-bubble ${tint} ${i % 2 === 0 ? "green" : "blue"}`, "", {
         left: `${rnd(42, 94)}%`,
         width: `${size}%`,
-        "--dur": `${7 + rnd(0, 5)}s`,
+        "--dur": `${8 + rnd(0, 5)}s`,
         "--delay": `${-rnd(0, 10)}s`,
         "--drift": `${rnd(-4, 4)}%`,
+      });
+    }
+  }
+  if (wind.includes(id)) {
+    const n = id === "cover" ? 3 : 4;
+    for (let i = 0; i < n; i += 1) {
+      amb(layer, `amb-wind${id === "cover" ? " soft" : ""}`, SVG_WIND, {
+        top: `${14 + i * 20 + rnd(-4, 4)}%`,
+        width: `${20 + rnd(0, 10)}%`,
+        "--dur": `${6.5 + i * 1.6}s`,
+        "--delay": `${-rnd(0, 7)}s`,
       });
     }
   }
@@ -458,14 +417,6 @@ function spawnAmbient(page: StoryPage, stage: HTMLElement): void {
         width: `${2.2 + rnd(0, 1.4)}%`,
         "--dur": `${10 + rnd(0, 6)}s`,
         "--delay": `${-rnd(0, 12)}s`,
-      });
-    }
-    for (let i = 0; i < 3; i += 1) {
-      amb(layer, "amb-wind", SVG_WIND, {
-        top: `${18 + i * 22 + rnd(-4, 4)}%`,
-        width: `${18 + rnd(0, 8)}%`,
-        "--dur": `${6 + i * 1.5}s`,
-        "--delay": `${-rnd(0, 6)}s`,
       });
     }
   }
@@ -543,11 +494,12 @@ function setupDrag(page: StoryPage, stage: HTMLElement): void {
   const spec = DRAGS[page.id];
   if (!spec) return;
   const hint = el("div", "drag-hint", spec.hint);
+  hint.dataset.page = page.id;
   stage.append(hint);
 
   const item = el("div", "drag-item spring");
   item.dataset.drag = spec.kind;
-  item.innerHTML = dragSvg(spec.kind);
+  item.innerHTML = dragPropHtml(spec.kind);
   item.style.left = pct(spec.start.x);
   item.style.top = pct(spec.start.y);
   stage.append(item);
@@ -777,9 +729,6 @@ function render(): void {
   ladybug.setAttribute("aria-label", "小瓢蟲");
   ladybug.style.left = pct(lbPos.x);
   ladybug.style.top = pct(lbPos.y);
-  const lbInner = el("span", "ladybug-body");
-  lbInner.innerHTML = ladybugSvg();
-  ladybug.append(lbInner);
   ladybug.addEventListener("pointerup", (event) => {
     event.stopPropagation();
     collectLadybug(page, stage, ladybug);
